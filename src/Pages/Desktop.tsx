@@ -9,6 +9,11 @@ import Doom from "../Components/Apps/Doom";
 import Terminal from "../Components/Apps/Terminal";
 import SiteViewer from "../Components/Apps/SiteViewer";
 import { SITE_APPS } from "../Components/Apps/siteLinks";
+import CaseStudies from "../Components/Apps/CaseStudies";
+import Services from "../Components/Apps/Services";
+import Contact from "../Components/Apps/Contact";
+import ExecutiveView from "./ExecutiveView";
+import { useLanguage } from "../context/LanguageContext";
 
 export interface WindowApp {
   id: string;
@@ -39,9 +44,16 @@ function makeSiteWindow(app: (typeof SITE_APPS)[number]): WindowApp {
 }
 
 export default function Desktop() {
+  const { lang, toggleLang, t } = useLanguage();
+  const [isExecutiveMode, setIsExecutiveMode] = useState(false);
+  const [selectedServiceSubject, setSelectedServiceSubject] = useState("");
+
   const [windows, setWindows] = useState<WindowApp[]>([
     { id: "about", title: "about me", icon: "User", isOpen: true, isMaximized: false, isMinimized: false, zIndex: 1 },
     { id: "projects", title: "projects", icon: "FolderGit2", isOpen: false, isMaximized: false, isMinimized: false, zIndex: 1 },
+    { id: "casestudies", title: "Case Studies", icon: "Layers", isOpen: false, isMaximized: false, isMinimized: false, zIndex: 1 },
+    { id: "services", title: "Services B2B", icon: "Briefcase", isOpen: false, isMaximized: false, isMinimized: false, zIndex: 1 },
+    { id: "contact", title: "Contact", icon: "Mail", isOpen: false, isMaximized: false, isMinimized: false, zIndex: 1 },
     { id: "doom", title: "doom.exe", icon: "Gamepad2", isOpen: false, isMaximized: false, isMinimized: false, zIndex: 1 },
     { id: "terminal", title: "Terminal.sh", icon: "Terminal", isOpen: false, isMaximized: false, isMinimized: false, zIndex: 1 },
     // Apps de tus páginas desplegadas (ver Components/Apps/siteLinks.ts)
@@ -49,11 +61,8 @@ export default function Desktop() {
   ]);
 
   const [maxZIndex, setMaxZIndex] = useState(1);
-
-  // Estado del Menú de Inicio
   const [isStartMenuOpen, setIsStartMenuOpen] = useState(false);
 
-  // Detección de pantallas móviles
   const [isMobile, setIsMobile] = useState(false);
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 768);
@@ -65,16 +74,16 @@ export default function Desktop() {
   const focusWindow = (id: string) => {
     const newZ = maxZIndex + 1;
     setMaxZIndex(newZ);
-    setWindows(
-      windows.map((w) =>
+    setWindows((prev) =>
+      prev.map((w) =>
         w.id === id ? { ...w, zIndex: newZ, isMinimized: false } : w
       )
     );
   };
 
-  const toggleWindow = (id: string, action: "open"| "close" | "maximize" | "minimize") => {
-    setWindows(
-      windows.map((w) => {
+  const toggleWindow = (id: string, action: "open" | "close" | "maximize" | "minimize") => {
+    setWindows((prev) =>
+      prev.map((w) => {
         if (w.id !== id) return w;
 
         switch (action) {
@@ -92,29 +101,63 @@ export default function Desktop() {
       })
     );
     if (action === "open") {
-      setMaxZIndex(prevZ => prevZ + 1);
+      setMaxZIndex((prevZ) => prevZ + 1);
     }
   };
+
+  const handleRequestServiceQuote = (serviceTitle: string) => {
+    setSelectedServiceSubject(serviceTitle);
+    toggleWindow("contact", "open");
+  };
+
+  if (isExecutiveMode) {
+    return <ExecutiveView onSwitchToDesktop={() => setIsExecutiveMode(false)} />;
+  }
 
   return (
     <div
       onClick={() => setIsStartMenuOpen(false)}
       className="h-screen w-screen relative overflow-hidden bg-slate-950 p-4 flex flex-col justify-between selection:bg-purple-500/30"
     >
-
+      {/* Fondo de escritorio */}
       <div className="absolute inset-0 z-0 overflow-hidden bg-linear-to-b from-sky-500 to-emerald-500">
         <img
           src="https://i.blogs.es/89aaa3/650_1000_bliss-original/1024_2000.jpg"
           alt="Bliss Wallpaper Retro"
           className="w-full h-full object-cover select-none pointer-events-none brightness-75 contrast-110 saturate-125"
         />
-        {/* Brillo cálido arriba, profundidad abajo */}
         <div className="absolute inset-0 bg-linear-to-b from-sky-400/10 via-transparent to-emerald-950/50 mix-blend-multiply" />
         <div className="absolute inset-0 shadow-[inset_0_0_140px_rgba(2,6,23,0.55)]" />
       </div>
 
-      <div className="flex-1 relative">
+      {/* Barra flotante superior derecha: Idioma + Modo Ejecutivo */}
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="absolute top-3 right-4 z-30 flex items-center gap-2 bg-slate-950/70 backdrop-blur-md border border-white/15 px-3 py-1.5 rounded-full shadow-lg"
+      >
+        <span className="hidden sm:inline-flex items-center gap-1.5 text-xs text-emerald-400 font-medium pr-2 border-r border-white/10">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          {t.os.availableBadge}
+        </span>
 
+        <button
+          onClick={toggleLang}
+          title="Cambiar idioma / Switch language"
+          className="px-2 py-0.5 rounded text-xs font-bold text-slate-200 hover:text-sky-400 transition cursor-pointer"
+        >
+          {lang.toUpperCase()}
+        </button>
+
+        <button
+          onClick={() => setIsExecutiveMode(true)}
+          className="px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30 hover:bg-sky-500/30 transition cursor-pointer"
+        >
+          {t.os.executiveMode}
+        </button>
+      </div>
+
+      {/* Área principal */}
+      <div className="flex-1 relative">
         <div className="absolute inset-0 z-10 flex flex-col flex-wrap gap-3 items-start content-start pt-2">
           {windows.map((app) => (
             <DesktopIcon
@@ -127,10 +170,8 @@ export default function Desktop() {
 
         <div className="absolute inset-0 z-20 pointer-events-none">
           {windows.map((app) => {
-
-            // Renderizar siempre en el DOM "about" y "projects" para permitir indexación SEO.
-            // Doom se mantiene condicional por rendimiento (descarga de emulador/juego).
-            const shouldRenderInDOM = app.id === "about" || app.id === "projects" || app.isOpen;
+            const shouldRenderInDOM =
+              app.id === "about" || app.id === "projects" || app.isOpen;
             if (!shouldRenderInDOM) return null;
 
             const isVisible = app.isOpen && !app.isMinimized;
@@ -158,15 +199,27 @@ export default function Desktop() {
                 >
                   {app.id === "about" && <AboutMe />}
                   {app.id === "projects" && <Projects />}
+                  {app.id === "casestudies" && <CaseStudies />}
+                  {app.id === "services" && (
+                    <Services onSelectService={handleRequestServiceQuote} />
+                  )}
+                  {app.id === "contact" && (
+                    <Contact initialSubject={selectedServiceSubject} />
+                  )}
                   {app.id === "doom" && app.isOpen && <Doom />}
                   {app.id === "terminal" && <Terminal />}
-                  {app.siteUrl && <SiteViewer url={app.siteUrl} repoUrl={app.repoUrl} title={app.title} />}
+                  {app.siteUrl && (
+                    <SiteViewer
+                      url={app.siteUrl}
+                      repoUrl={app.repoUrl}
+                      title={app.title}
+                    />
+                  )}
                 </Window>
               </div>
             );
           })}
         </div>
-
       </div>
 
       {isStartMenuOpen && (
