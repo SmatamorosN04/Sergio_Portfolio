@@ -1,6 +1,6 @@
 import { ArrowUpRight, LogOut, Power, Sparkles, Cpu } from "lucide-react";
-import type { WindowApp } from "../Pages/Desktop";
-import { getAppVisual } from "./appIcons";
+import type { WindowApp } from "../../Pages/Desktop";
+import { getAppVisual } from "../appIcons";
 
 /* Iconos de marca no existen en lucide: se usan SVG inline. */
 const GithubIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -21,17 +21,48 @@ interface StartMenuProps {
   onClose: () => void;
 }
 
-export default function StartMenu({ windows, onOpenApp, onClose }: StartMenuProps) {
+export default function StartMenu({
+  windows,
+  onOpenApp,
+  onClose,
+}: StartMenuProps) {
   const baseApps = windows.filter((w) => !w.siteUrl);
   const siteApps = windows.filter((w) => w.siteUrl);
 
   const links = [
-    { label: "GitHub", sub: "@SmatamorosN04", href: "https://github.com/SmatamorosN04", Icon: GithubIcon, color: "text-white" },
-    { label: "LinkedIn", sub: "Sergio Matamoros", href: "https://www.linkedin.com/in/smatamorosn04/", Icon: LinkedinIcon, color: "text-sky-300" },
-    { label: "Correo", sub: "Contacto directo", href: "mailto:smatamorosn04@gmail.com", Icon: null, color: "text-emerald-300" },
+    {
+      label: "GitHub",
+      sub: "@SmatamorosN04",
+      href: "https://github.com/SmatamorosN04",
+      Icon: GithubIcon,
+      color: "text-white",
+    },
+    {
+      label: "LinkedIn",
+      sub: "Sergio Matamoros",
+      href: "https://www.linkedin.com/in/smatamorosn04/",
+      Icon: LinkedinIcon,
+      color: "text-sky-300",
+    },
+    {
+      label: "Correo",
+      sub: "Contacto directo",
+      href: "mailto:smatamorosn04@gmail.com",
+      Icon: null,
+      color: "text-emerald-300",
+    },
   ];
   const mailIcon = (props: React.SVGProps<SVGSVGElement>) => (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
       <rect width="20" height="16" x="2" y="4" rx="2" />
       <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
     </svg>
@@ -43,13 +74,20 @@ export default function StartMenu({ windows, onOpenApp, onClose }: StartMenuProp
     return (
       <button
         key={app.id}
-        onClick={() => { onOpenApp(app.id); onClose(); }}
+        onClick={() => {
+          onOpenApp(app.id);
+          onClose();
+        }}
         className="w-full flex items-center gap-3 px-2.5 py-1.5 rounded-lg hover:bg-white/10 active:bg-white/15 transition-colors cursor-pointer text-left group outline-none"
       >
         <span
           className={`w-8 h-8 shrink-0 flex items-center justify-center rounded-md bg-linear-to-br ${gradient} shadow-[inset_0_1px_1px_rgba(255,255,255,0.35)] border border-white/15`}
         >
-          <Icon size={16} strokeWidth={2.2} className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]" />
+          <Icon
+            size={16}
+            strokeWidth={2.2}
+            className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]"
+          />
         </span>
         <span className="flex-1 min-w-0">
           <span className="block text-[13px] font-bold text-white truncate group-hover:text-cyan-200 transition-colors">
@@ -59,7 +97,10 @@ export default function StartMenu({ windows, onOpenApp, onClose }: StartMenuProp
             {app.siteUrl ? "Página en vivo" : "Aplicación"}
           </span>
         </span>
-        <ArrowUpRight size={13} className="text-white/30 group-hover:text-cyan-300 transition-colors shrink-0" />
+        <ArrowUpRight
+          size={13}
+          className="text-white/30 group-hover:text-cyan-300 transition-colors shrink-0"
+        />
       </button>
     );
   };
@@ -77,10 +118,15 @@ export default function StartMenu({ windows, onOpenApp, onClose }: StartMenuProp
           className="w-11 h-11 rounded-lg border-2 border-white/30 shadow-md"
         />
         <div className="min-w-0">
-          <p className="text-white font-black text-sm leading-tight tracking-wide" style={{ textShadow: "0 1px 2px rgba(0,0,0,0.4)" }}>
+          <p
+            className="text-white font-black text-sm leading-tight tracking-wide"
+            style={{ textShadow: "0 1px 2px rgba(0,0,0,0.4)" }}
+          >
             Sergio Matamoros
           </p>
-          <p className="text-[11px] text-white/80 font-medium">Full Stack Developer · Portfolio OS</p>
+          <p className="text-[11px] text-white/80 font-medium">
+            Full Stack Developer · Portfolio OS
+          </p>
         </div>
         <Sparkles size={18} className="ml-auto text-white/70" />
       </div>
@@ -122,16 +168,24 @@ export default function StartMenu({ windows, onOpenApp, onClose }: StartMenuProp
                 <span className="block text-[12px] font-bold text-white group-hover:text-cyan-200 transition-colors">
                   {label}
                 </span>
-                <span className="block text-[10px] text-white/50 truncate">{sub}</span>
+                <span className="block text-[10px] text-white/50 truncate">
+                  {sub}
+                </span>
               </span>
             </a>
           ))}
 
           <div className="mt-auto pt-3 hidden sm:block">
             <div className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-2 flex items-center gap-2">
-              <Cpu size={13} className="text-cyan-300 shrink-0 animate-spin" style={{ animationDuration: "8s" }} />
+              <Cpu
+                size={13}
+                className="text-cyan-300 shrink-0 animate-spin"
+                style={{ animationDuration: "8s" }}
+              />
               <span className="text-[10px] text-white/60 leading-tight font-mono">
-                Portfolio OS v2.0<br />React + Vite · online
+                Portfolio OS v2.0
+                <br />
+                React + Vite · online
               </span>
             </div>
           </div>

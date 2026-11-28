@@ -1,5 +1,5 @@
-import type { WindowApp } from "../Pages/Desktop";
-import { getAppVisual } from "./appIcons";
+import type { WindowApp } from "../../Pages/Desktop";
+import { getAppVisual } from "../appIcons";
 
 interface IconProps {
   app: WindowApp;
@@ -24,13 +24,15 @@ export default function DesktopIcon({ app, onOpen }: IconProps) {
         >
           {/* Reflejo superior tipo vidrio */}
           <div className="absolute inset-x-0 top-0 h-1/2 rounded-t-2xl bg-linear-to-b from-white/35 to-transparent pointer-events-none" />
-          <Icon size={30} strokeWidth={2} className="relative text-white drop-shadow-[0_2px_3px_rgba(0,0,0,0.4)]" />
+          <Icon
+            size={30}
+            strokeWidth={2}
+            className="relative text-white drop-shadow-[0_2px_3px_rgba(0,0,0,0.4)]"
+          />
         </div>
       </div>
 
-      <span
-        className="text-[11px] font-sans font-semibold text-white leading-tight px-1 py-0.5 truncate w-full rounded-xs transition-colors block text-shadow-xp group-hover:text-cyan-100"
-      >
+      <span className="text-[11px] font-sans font-semibold text-white leading-tight px-1 py-0.5 truncate w-full rounded-xs transition-colors block text-shadow-xp group-hover:text-cyan-100">
         {app.title}
       </span>
     </button>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Wifi, Volume2, MonitorPlay } from "lucide-react";
-import type { WindowApp } from "../Pages/Desktop";
-import { getAppVisual } from "./appIcons";
+import type { WindowApp } from "../../Pages/Desktop";
+import { getAppVisual } from "../appIcons";
 
 interface TaskbarProps {
   windows: WindowApp[];
@@ -11,16 +11,32 @@ interface TaskbarProps {
   isStartMenuOpen: boolean;
 }
 
-export default function Taskbar({ windows, onIconClick, onQuickLaunch, onStartClick, isStartMenuOpen }: TaskbarProps) {
+export default function Taskbar({
+  windows,
+  onIconClick,
+  onQuickLaunch,
+  onStartClick,
+  isStartMenuOpen,
+}: TaskbarProps) {
   const [time, setTime] = useState("");
   const [date, setDate] = useState("");
 
   useEffect(() => {
     const updateClock = () => {
       const now = new Date();
-      setTime(now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false }));
+      setTime(
+        now.toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }),
+      );
       setDate(
-        new Intl.DateTimeFormat("es-NI", { day: "2-digit", month: "2-digit", year: "numeric" }).format(now)
+        new Intl.DateTimeFormat("es-NI", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        }).format(now),
       );
     };
     updateClock();
@@ -28,14 +44,18 @@ export default function Taskbar({ windows, onIconClick, onQuickLaunch, onStartCl
     return () => clearInterval(interval);
   }, []);
 
-  const pinned = windows.filter((w) => ["about", "projects", "terminal"].includes(w.id));
+  const pinned = windows.filter((w) =>
+    ["about", "projects", "terminal"].includes(w.id),
+  );
 
   return (
     <div className="h-12 w-full bg-slate-950/55 backdrop-blur-2xl border-t border-white/10 absolute bottom-0 left-0 px-2.5 flex items-center justify-between z-50 select-none shadow-[0_-4px_24px_rgba(0,0,0,0.45)]">
-
       {/* Botón de inicio */}
       <button
-        onClick={(e) => { e.stopPropagation(); onStartClick(); }}
+        onClick={(e) => {
+          e.stopPropagation();
+          onStartClick();
+        }}
         aria-expanded={isStartMenuOpen}
         className={`xp-start flex items-center h-9 px-3.5 rounded-lg text-white font-sans font-black italic text-sm tracking-wider cursor-pointer hover:brightness-110 active:brightness-90 transition-all outline-none border-none ${
           isStartMenuOpen ? "brightness-90" : ""
@@ -73,7 +93,11 @@ export default function Taskbar({ windows, onIconClick, onQuickLaunch, onStartCl
                 isActive ? "outline-2 outline-cyan-400/80" : "outline-none"
               }`}
             >
-              <Icon size={14} strokeWidth={2.2} className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]" />
+              <Icon
+                size={14}
+                strokeWidth={2.2}
+                className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]"
+              />
             </button>
           );
         })}
@@ -118,12 +142,18 @@ export default function Taskbar({ windows, onIconClick, onQuickLaunch, onStartCl
         </div>
         <div className="hidden sm:flex items-center gap-1.5 text-cyan-400/90 drop-shadow-[0_0_4px_rgba(34,211,238,0.3)]">
           <MonitorPlay size={13} />
-          <span className="text-[10px] text-slate-400 uppercase tracking-wider">hypr</span>
+          <span className="text-[10px] text-slate-400 uppercase tracking-wider">
+            hypr
+          </span>
         </div>
         <div className="hidden md:block w-px h-3.5 bg-white/10" />
         <div className="flex flex-col items-end leading-none">
-          <span className="text-white font-medium tabular-nums tracking-wider text-[13px]">{time}</span>
-          <span className="text-[9px] text-slate-400 font-medium tracking-wider">{date}</span>
+          <span className="text-white font-medium tabular-nums tracking-wider text-[13px]">
+            {time}
+          </span>
+          <span className="text-[9px] text-slate-400 font-medium tracking-wider">
+            {date}
+          </span>
         </div>
       </div>
     </div>

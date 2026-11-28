@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
-import Taskbar from "../Components/Taskbar";
-import DesktopIcon from "../Components/DesktopIcon";
-import StartMenu from "../Components/StartMenu";
-import Window from "../Components/WIndow";
+import Taskbar from "../Components/os/Taskbar";
+import DesktopIcon from "../Components/os/DesktopIcon";
+import StartMenu from "../Components/os/StartMenu";
+import Window from "../Components/os/Window";
 import AboutMe from "../Components/Apps/AboutMe";
 import Projects from "../Components/Apps/Projects";
 import Doom from "../Components/Apps/Doom";
@@ -40,10 +40,42 @@ function makeSiteWindow(app: (typeof SITE_APPS)[number]): WindowApp {
 
 export default function Desktop() {
   const [windows, setWindows] = useState<WindowApp[]>([
-    { id: "about", title: "about me", icon: "User", isOpen: true, isMaximized: false, isMinimized: false, zIndex: 1 },
-    { id: "projects", title: "projects", icon: "FolderGit2", isOpen: false, isMaximized: false, isMinimized: false, zIndex: 1 },
-    { id: "doom", title: "doom.exe", icon: "Gamepad2", isOpen: false, isMaximized: false, isMinimized: false, zIndex: 1 },
-    { id: "terminal", title: "Terminal.sh", icon: "Terminal", isOpen: false, isMaximized: false, isMinimized: false, zIndex: 1 },
+    {
+      id: "about",
+      title: "about me",
+      icon: "User",
+      isOpen: true,
+      isMaximized: false,
+      isMinimized: false,
+      zIndex: 1,
+    },
+    {
+      id: "projects",
+      title: "projects",
+      icon: "FolderGit2",
+      isOpen: false,
+      isMaximized: false,
+      isMinimized: false,
+      zIndex: 1,
+    },
+    {
+      id: "doom",
+      title: "doom.exe",
+      icon: "Gamepad2",
+      isOpen: false,
+      isMaximized: false,
+      isMinimized: false,
+      zIndex: 1,
+    },
+    {
+      id: "terminal",
+      title: "Terminal.sh",
+      icon: "Terminal",
+      isOpen: false,
+      isMaximized: false,
+      isMinimized: false,
+      zIndex: 1,
+    },
     // Apps de tus páginas desplegadas (ver Components/Apps/siteLinks.ts)
     ...SITE_APPS.map(makeSiteWindow),
   ]);
@@ -67,19 +99,27 @@ export default function Desktop() {
     setMaxZIndex(newZ);
     setWindows(
       windows.map((w) =>
-        w.id === id ? { ...w, zIndex: newZ, isMinimized: false } : w
-      )
+        w.id === id ? { ...w, zIndex: newZ, isMinimized: false } : w,
+      ),
     );
   };
 
-  const toggleWindow = (id: string, action: "open"| "close" | "maximize" | "minimize") => {
+  const toggleWindow = (
+    id: string,
+    action: "open" | "close" | "maximize" | "minimize",
+  ) => {
     setWindows(
       windows.map((w) => {
         if (w.id !== id) return w;
 
         switch (action) {
           case "open":
-            return { ...w, isOpen: true, isMinimized: false, zIndex: maxZIndex + 1 };
+            return {
+              ...w,
+              isOpen: true,
+              isMinimized: false,
+              zIndex: maxZIndex + 1,
+            };
           case "close":
             return { ...w, isOpen: false };
           case "maximize":
@@ -89,10 +129,10 @@ export default function Desktop() {
           default:
             return w;
         }
-      })
+      }),
     );
     if (action === "open") {
-      setMaxZIndex(prevZ => prevZ + 1);
+      setMaxZIndex((prevZ) => prevZ + 1);
     }
   };
 
@@ -101,7 +141,6 @@ export default function Desktop() {
       onClick={() => setIsStartMenuOpen(false)}
       className="h-screen w-screen relative overflow-hidden bg-slate-950 p-4 flex flex-col justify-between selection:bg-purple-500/30"
     >
-
       <div className="absolute inset-0 z-0 overflow-hidden bg-linear-to-b from-sky-500 to-emerald-500">
         <img
           src="https://i.blogs.es/89aaa3/650_1000_bliss-original/1024_2000.jpg"
@@ -114,7 +153,6 @@ export default function Desktop() {
       </div>
 
       <div className="flex-1 relative">
-
         <div className="absolute inset-0 z-10 flex flex-col flex-wrap gap-3 items-start content-start pt-2">
           {windows.map((app) => (
             <DesktopIcon
@@ -127,10 +165,10 @@ export default function Desktop() {
 
         <div className="absolute inset-0 z-20 pointer-events-none">
           {windows.map((app) => {
-
             // Renderizar siempre en el DOM "about" y "projects" para permitir indexación SEO.
             // Doom se mantiene condicional por rendimiento (descarga de emulador/juego).
-            const shouldRenderInDOM = app.id === "about" || app.id === "projects" || app.isOpen;
+            const shouldRenderInDOM =
+              app.id === "about" || app.id === "projects" || app.isOpen;
             if (!shouldRenderInDOM) return null;
 
             const isVisible = app.isOpen && !app.isMinimized;
@@ -160,13 +198,18 @@ export default function Desktop() {
                   {app.id === "projects" && <Projects />}
                   {app.id === "doom" && app.isOpen && <Doom />}
                   {app.id === "terminal" && <Terminal />}
-                  {app.siteUrl && <SiteViewer url={app.siteUrl} repoUrl={app.repoUrl} title={app.title} />}
+                  {app.siteUrl && (
+                    <SiteViewer
+                      url={app.siteUrl}
+                      repoUrl={app.repoUrl}
+                      title={app.title}
+                    />
+                  )}
                 </Window>
               </div>
             );
           })}
         </div>
-
       </div>
 
       {isStartMenuOpen && (
