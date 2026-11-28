@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState } from 'react';
 import { PROJECTS_DATA } from '../../data/project';
 import { useLanguage } from '../../context/LanguageContext';
@@ -152,9 +153,9 @@ export const CaseStudies: React.FC = () => {
               }}
             >
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                {project.stack.map((tech: boolean | React.Key | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | Promise<string | number | bigint | boolean | React.ReactPortal | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | null | undefined> | null | undefined) => (
+                {project.stack.map((tech, idx) => (
                   <span
-                    key={tech}
+                    key={`${project.id}-tech-${idx}`}
                     style={{
                       fontSize: '0.75rem',
                       padding: '3px 9px',
