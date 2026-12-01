@@ -19,7 +19,7 @@ export const PROFILE_DATA: ProfileData = {
   email: 'contacto@sergiomatamoros.dev',
   socials: {
     github: 'https://github.com/smatamorosn04',
-    linkedin: 'https://linkedin.com/in/sergiomatamoros',
+    linkedin: 'https://www.linkedin.com/in/smatamorosn04/',
   },
   keyStats: [
     {

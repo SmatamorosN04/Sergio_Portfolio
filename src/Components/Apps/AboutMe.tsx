@@ -56,7 +56,7 @@ export default function AboutMe() {
           </span>
           <p className="m-0 mt-1 font-semibold text-[11px] text-slate-600 flex items-center gap-1">
             <GraduationCap size={12} className="text-slate-500 shrink-0" />
-            Ingeniería de Sistemas · UNI
+            Ingeniería en computacion · UNI
           </p>
         </div>
       </div>
