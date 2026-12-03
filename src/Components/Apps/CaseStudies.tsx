@@ -1,13 +1,12 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState } from 'react';
 import { PROJECTS_DATA } from '../../data/project';
 import { useLanguage } from '../../context/LanguageContext';
-import type { LocalizedText, ProjectCategory } from '../../types/portfolio';
+import type { ProjectCaseStudy, ProjectCategory } from '../../types/portfolio';
 
 type FilterOption = 'all' | ProjectCategory;
 
 export const CaseStudies: React.FC = () => {
-  const { t, localize } = useLanguage();
+  const { lang, t, localize } = useLanguage();
   const [activeFilter, setActiveFilter] = useState<FilterOption>('all');
 
   const filters: { key: FilterOption; label: string }[] = [
@@ -17,22 +16,95 @@ export const CaseStudies: React.FC = () => {
     { key: 'systems-3d', label: t.projects.filterSystems },
   ];
 
+  const projectsList = PROJECTS_DATA as ProjectCaseStudy[];
+
   const filteredProjects =
     activeFilter === 'all'
-      ? PROJECTS_DATA
-      : PROJECTS_DATA.filter((project: { category: string; }) => project.category === activeFilter);
+      ? projectsList
+      : projectsList.filter((project) => project.category === activeFilter);
 
   return (
-    <div style={{ padding: '20px', color: '#f8fafc', fontFamily: 'inherit' }}>
-      {/* Barra de filtros */}
-      <div
+    <div
+      style={{
+        fontFamily: 'Tahoma, Verdana, "Segoe UI", Arial, sans-serif',
+        fontSize: '12px',
+        color: '#000000',
+        backgroundColor: '#ece9d8',
+        border: '1px solid #0054e3',
+        display: 'flex',
+        flexDirection: 'column',
+        minHeight: '100%',
+      }}
+    >
+      {/* Cabecera estilo Portal Web XP / MSN 2003 */}
+      <header
         style={{
+          background:
+            'linear-gradient(180deg, #0997ff 0%, #0053ee 45%, #0050ee 85%, #0665ff 100%)',
+          color: '#ffffff',
+          padding: '10px 14px',
+          borderBottom: '2px solid #003399',
           display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
           flexWrap: 'wrap',
           gap: '8px',
-          marginBottom: '20px',
-          paddingBottom: '12px',
-          borderBottom: '1px solid rgba(255,255,255,0.1)',
+        }}
+      >
+        <div>
+          <div
+            style={{
+              fontSize: '15px',
+              fontWeight: 'bold',
+              textShadow: '1px 1px 1px #002b7a',
+              letterSpacing: '0.2px',
+            }}
+          >
+            {lang === 'es'
+              ? '📁 Centro de Casos de Estudio & Soluciones Empresariales'
+              : '📁 Enterprise Case Studies & Solutions Center'}
+          </div>
+          <div style={{ fontSize: '11px', color: '#dbeafe', marginTop: '2px' }}>
+            {lang === 'es'
+              ? 'Arquitectura de Software • Sistemas en Producción • Resultados Verificados'
+              : 'Software Architecture • Production Systems • Verified Outcomes'}
+          </div>
+        </div>
+
+        {/* Barra de dirección simulada estilo IE6 */}
+        <div
+          style={{
+            backgroundColor: '#ffffff',
+            color: '#000000',
+            borderTop: '1px solid #7f9db9',
+            borderLeft: '1px solid #7f9db9',
+            borderRight: '1px solid #ffffff',
+            borderBottom: '1px solid #ffffff',
+            padding: '3px 8px',
+            fontSize: '11px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '6px',
+          }}
+        >
+          <span style={{ color: '#666666', fontWeight: 'bold' }}>
+            {lang === 'es' ? 'Dirección:' : 'Address:'}
+          </span>
+          <span style={{ fontFamily: '"Courier New", monospace', color: '#003399' }}>
+            http://sergiomatamoros.dpdns.org/casos-estudio
+          </span>
+        </div>
+      </header>
+
+      {/* Pestañas clásicas de Windows XP Luna (con borde superior naranja en la activa) */}
+      <nav
+        style={{
+          backgroundColor: '#ece9d8',
+          padding: '10px 12px 0 12px',
+          borderBottom: '1px solid #919b9c',
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: '3px',
         }}
       >
         {filters.map((filter) => {
@@ -40,152 +112,318 @@ export const CaseStudies: React.FC = () => {
           return (
             <button
               key={filter.key}
+              type="button"
               onClick={() => setActiveFilter(filter.key)}
               style={{
-                padding: '6px 14px',
-                borderRadius: '6px',
-                border: isActive
-                  ? '1px solid #38bdf8'
-                  : '1px solid rgba(255,255,255,0.14)',
-                background: isActive ? 'rgba(56, 189, 248, 0.16)' : 'rgba(15, 23, 42, 0.6)',
-                color: isActive ? '#38bdf8' : '#cbd5e1',
-                fontSize: '0.85rem',
-                fontWeight: 600,
+                fontFamily: 'Tahoma, Verdana, Arial, sans-serif',
+                fontSize: '11px',
+                fontWeight: isActive ? 'bold' : 'normal',
+                color: '#000000',
+                padding: isActive ? '5px 14px 6px 14px' : '4px 12px',
+                marginBottom: isActive ? '-1px' : '0',
                 cursor: 'pointer',
+                borderTopLeftRadius: '4px',
+                borderTopRightRadius: '4px',
+                borderLeft: '1px solid #919b9c',
+                borderRight: '1px solid #919b9c',
+                borderBottom: isActive ? '1px solid #ffffff' : '1px solid #919b9c',
+                borderTop: isActive ? '3px solid #e68b2c' : '1px solid #919b9c',
+                background: isActive
+                  ? '#ffffff'
+                  : 'linear-gradient(180deg, #ffffff 0%, #ecebe5 86%, #d8d0c4 100%)',
               }}
             >
               {filter.label}
             </button>
           );
         })}
-      </div>
+      </nav>
 
-      {/* Lista de casos de estudio */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-        {filteredProjects.map((project: { id: React.Key | null | undefined; clientOrContext: LocalizedText; year: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal | Promise<string | number | bigint | boolean | React.ReactPortal | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | null | undefined> | null | undefined; title: LocalizedText; subtitle: LocalizedText; problem: LocalizedText; architectureSummary: LocalizedText; solution: LocalizedText; stack: any[]; impactMetrics: any[]; }) => (
+      {/* Panel principal blanco estilo propiedad XP */}
+      <main
+        style={{
+          backgroundColor: '#ffffff',
+          margin: '0 12px 12px 12px',
+          padding: '14px',
+          borderLeft: '1px solid #919b9c',
+          borderRight: '1px solid #919b9c',
+          borderBottom: '1px solid #919b9c',
+          boxShadow: '1px 1px 0px #ffffff',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '16px',
+        }}
+      >
+        {filteredProjects.map((project, index) => (
           <article
             key={project.id}
             style={{
-              background: 'rgba(15, 23, 42, 0.75)',
-              border: '1px solid rgba(255, 255, 255, 0.12)',
-              borderRadius: '10px',
-              padding: '18px',
+              backgroundColor: '#f7f6f0',
+              borderTop: '2px solid #ffffff',
+              borderLeft: '2px solid #ffffff',
+              borderRight: '2px solid #aca899',
+              borderBottom: '2px solid #aca899',
+              outline: '1px solid #7f9db9',
             }}
           >
+            {/* Barra de título interna de cada Caso de Estudio */}
             <div
               style={{
+                background:
+                  'linear-gradient(90deg, #0054e3 0%, #2a83f3 65%, #7ab3f9 100%)',
+                color: '#ffffff',
+                padding: '5px 10px',
                 display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'flex-start',
-                gap: '12px',
-                marginBottom: '8px',
-              }}
-            >
-              <div>
-                <span
-                  style={{
-                    fontSize: '0.75rem',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.06em',
-                    color: '#38bdf8',
-                    fontWeight: 600,
-                  }}
-                >
-                  {localize(project.clientOrContext)} • {project.year}
-                </span>
-                <h3 style={{ margin: '4px 0', fontSize: '1.1rem', color: '#f8fafc' }}>
-                  {localize(project.title)}
-                </h3>
-                <p style={{ margin: 0, fontSize: '0.88rem', color: '#94a3b8' }}>
-                  {localize(project.subtitle)}
-                </p>
-              </div>
-            </div>
-
-            {/* Bloque Desafío -> Arquitectura -> Solución */}
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-                gap: '12px',
-                marginTop: '14px',
-                padding: '12px',
-                background: 'rgba(2, 6, 23, 0.55)',
-                borderRadius: '8px',
-                fontSize: '0.84rem',
-              }}
-            >
-              <div>
-                <strong style={{ color: '#f59e0b', display: 'block', marginBottom: '4px' }}>
-                  {t.projects.problemLabel}
-                </strong>
-                <span style={{ color: '#cbd5e1', lineHeight: 1.45 }}>
-                  {localize(project.problem)}
-                </span>
-              </div>
-              <div>
-                <strong style={{ color: '#38bdf8', display: 'block', marginBottom: '4px' }}>
-                  {t.projects.architectureLabel}
-                </strong>
-                <span style={{ color: '#cbd5e1', lineHeight: 1.45 }}>
-                  {localize(project.architectureSummary)}
-                </span>
-              </div>
-              <div>
-                <strong style={{ color: '#10b981', display: 'block', marginBottom: '4px' }}>
-                  {t.projects.solutionLabel}
-                </strong>
-                <span style={{ color: '#cbd5e1', lineHeight: 1.45 }}>
-                  {localize(project.solution)}
-                </span>
-              </div>
-            </div>
-
-            {/* Métricas de impacto y Stack */}
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                gap: '12px',
-                marginTop: '14px',
+                flexWrap: 'wrap',
+                gap: '8px',
               }}
             >
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                {project.stack.map((tech, idx) => (
-                  <span
-                    key={`${project.id}-tech-${idx}`}
-                    style={{
-                      fontSize: '0.75rem',
-                      padding: '3px 9px',
-                      borderRadius: '999px',
-                      background: 'rgba(255,255,255,0.07)',
-                      color: '#e2e8f0',
-                      border: '1px solid rgba(255,255,255,0.08)',
-                    }}
-                  >
-                    {tech}
-                  </span>
-                ))}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <span
+                  style={{
+                    backgroundColor: '#ffcc00',
+                    color: '#000000',
+                    fontWeight: 'bold',
+                    fontSize: '10px',
+                    padding: '1px 5px',
+                    border: '1px solid #806600',
+                  }}
+                >
+                  #{index + 1}
+                </span>
+                <h3
+                  style={{
+                    margin: 0,
+                    fontSize: '13px',
+                    fontWeight: 'bold',
+                    textShadow: '1px 1px 0px #002b7a',
+                  }}
+                >
+                  {localize(project.title)}
+                </h3>
               </div>
 
-              <div style={{ display: 'flex', gap: '14px' }}>
-                {project.impactMetrics.map((metric: { value: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal | Promise<string | number | bigint | boolean | React.ReactPortal | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | null | undefined> | null | undefined; label: LocalizedText; }, idx: React.Key | null | undefined) => (
-                  <div key={idx} style={{ textAlign: 'right' }}>
-                    <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#38bdf8' }}>
-                      {metric.value}
+              <span
+                style={{
+                  fontSize: '11px',
+                  backgroundColor: '#ece9d8',
+                  color: '#003399',
+                  fontWeight: 'bold',
+                  padding: '2px 7px',
+                  border: '1px solid #003399',
+                }}
+              >
+                {localize(project.clientOrContext)} ({project.year})
+              </span>
+            </div>
+
+            {/* Subtítulo / Resumen ejecutivo */}
+            <div
+              style={{
+                backgroundColor: '#ffffe1',
+                borderBottom: '1px solid #aca899',
+                padding: '6px 10px',
+                fontSize: '11px',
+                color: '#333333',
+              }}
+            >
+              <strong>{lang === 'es' ? 'Resumen:' : 'Summary:'}</strong>{' '}
+              {localize(project.subtitle)}
+            </div>
+
+            {/* Cuerpo con Fieldsets clásicos de Windows XP */}
+            <div style={{ padding: '10px' }}>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+                  gap: '10px',
+                }}
+              >
+                <fieldset
+                  style={{
+                    border: '1px solid #d0d0bf',
+                    borderRadius: '4px',
+                    padding: '8px 10px',
+                    margin: 0,
+                    backgroundColor: '#ffffff',
+                  }}
+                >
+                  <legend
+                    style={{
+                      color: '#b45309',
+                      fontWeight: 'bold',
+                      fontSize: '11px',
+                      padding: '0 4px',
+                    }}
+                  >
+                    ⚠ {t.projects.problemLabel}
+                  </legend>
+                  <p style={{ margin: 0, fontSize: '11.5px', lineHeight: 1.4, color: '#222222' }}>
+                    {localize(project.problem)}
+                  </p>
+                </fieldset>
+
+                <fieldset
+                  style={{
+                    border: '1px solid #d0d0bf',
+                    borderRadius: '4px',
+                    padding: '8px 10px',
+                    margin: 0,
+                    backgroundColor: '#ffffff',
+                  }}
+                >
+                  <legend
+                    style={{
+                      color: '#0046d5',
+                      fontWeight: 'bold',
+                      fontSize: '11px',
+                      padding: '0 4px',
+                    }}
+                  >
+                    ⚙ {t.projects.architectureLabel}
+                  </legend>
+                  <p style={{ margin: 0, fontSize: '11.5px', lineHeight: 1.4, color: '#222222' }}>
+                    {localize(project.architectureSummary)}
+                  </p>
+                </fieldset>
+
+                <fieldset
+                  style={{
+                    border: '1px solid #d0d0bf',
+                    borderRadius: '4px',
+                    padding: '8px 10px',
+                    margin: 0,
+                    backgroundColor: '#ffffff',
+                  }}
+                >
+                  <legend
+                    style={{
+                      color: '#15803d',
+                      fontWeight: 'bold',
+                      fontSize: '11px',
+                      padding: '0 4px',
+                    }}
+                  >
+                    ✔ {t.projects.solutionLabel}
+                  </legend>
+                  <p style={{ margin: 0, fontSize: '11.5px', lineHeight: 1.4, color: '#222222' }}>
+                    {localize(project.solution)}
+                  </p>
+                </fieldset>
+              </div>
+
+              {/* Pie de tarjeta: Tecnologías y KPIs en cajas biseladas */}
+              <div
+                style={{
+                  marginTop: '10px',
+                  paddingTop: '8px',
+                  borderTop: '1px dashed #aca899',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: '10px',
+                }}
+              >
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '4px' }}>
+                  <span style={{ fontSize: '11px', fontWeight: 'bold', color: '#444444', marginRight: '4px' }}>
+                    Stack:
+                  </span>
+                  {project.stack.map((tech, idx) => (
+                    <span
+                      key={`${project.id}-tech-${idx}`}
+                      style={{
+                        fontSize: '11px',
+                        padding: '2px 7px',
+                        backgroundColor: '#ece9d8',
+                        color: '#000000',
+                        borderTop: '1px solid #ffffff',
+                        borderLeft: '1px solid #ffffff',
+                        borderRight: '1px solid #808080',
+                        borderBottom: '1px solid #808080',
+                      }}
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Indicadores KPI estilo monitor clásico */}
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                  {project.impactMetrics.map((metric, idx) => (
+                    <div
+                      key={`${project.id}-metric-${idx}`}
+                      style={{
+                        backgroundColor: '#000000',
+                        color: '#00ff00',
+                        fontFamily: '"Courier New", monospace',
+                        padding: '4px 8px',
+                        borderTop: '2px solid #808080',
+                        borderLeft: '2px solid #808080',
+                        borderRight: '2px solid #ffffff',
+                        borderBottom: '2px solid #ffffff',
+                        textAlign: 'right',
+                      }}
+                    >
+                      <div style={{ fontSize: '12px', fontWeight: 'bold' }}>{metric.value}</div>
+                      <div style={{ fontSize: '10px', color: '#a3e635' }}>
+                        {localize(metric.label)}
+                      </div>
                     </div>
-                    <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>
-                      {localize(metric.label)}
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
           </article>
         ))}
-      </div>
+      </main>
+
+      {/* Barra de estado inferior estilo Internet Explorer 6 */}
+      <footer
+        style={{
+          marginTop: 'auto',
+          backgroundColor: '#ece9d8',
+          borderTop: '1px solid #aca899',
+          padding: '3px 10px',
+          fontSize: '11px',
+          color: '#333333',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}
+      >
+        <div
+          style={{
+            borderTop: '1px solid #808080',
+            borderLeft: '1px solid #808080',
+            borderRight: '1px solid #ffffff',
+            borderBottom: '1px solid #ffffff',
+            padding: '1px 8px',
+            flex: 1,
+            marginRight: '8px',
+          }}
+        >
+          {lang === 'es'
+            ? `Listo — Mostrando ${filteredProjects.length} caso(s) de estudio`
+            : `Done — Showing ${filteredProjects.length} case stud(ies)`}
+        </div>
+        <div
+          style={{
+            borderTop: '1px solid #808080',
+            borderLeft: '1px solid #808080',
+            borderRight: '1px solid #ffffff',
+            borderBottom: '1px solid #ffffff',
+            padding: '1px 10px',
+            fontWeight: 'bold',
+            color: '#003399',
+          }}
+        >
+          🌐 Internet
+        </div>
+      </footer>
     </div>
   );
 };

@@ -45,4 +45,11 @@ export const SITE_APPS: SiteAppConfig[] = [
     icon: "CalendarDays",
     repoUrl: "https://github.com/SmatamorosN04/scheduling_APP",
   },
+  {
+    id: "vacas-calendar",
+    title: "Vacas Calendar",
+    icon: "Calendar", // Usa un icono que ya tengas mapeado (ej. "Calendar", "Globe" o "FolderGit2")
+    url: "https://vacas-calendar.vercel.app",
+    repoUrl: "https://github.com/smatamorosn04/TU-REPO", // opcional: bórralo si es privado
+  },
 ];
