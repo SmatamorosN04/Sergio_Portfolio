@@ -17,7 +17,7 @@ export default function Projects(){
     const [loading, setLoading] = useState(true);
 
     useEffect (() => {
-        fetch("https://api.github.com/users/SmatamorosN04/repos?sort=updated&per_page=6")
+        fetch("https://api.github.com/users/SmatamorosN04/repos?sort=updated&per_page=8")
         .then((res) => {
             if(!res.ok) throw new Error("Error al cargar repositorios");
             return res.json();

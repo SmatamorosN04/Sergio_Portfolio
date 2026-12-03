@@ -1,10 +1,4 @@
-/**
- * Tus sitios desplegados. Cada entrada se convierte en una "app" del
- * Portfolio OS y, al abrirla, la página se renderiza dentro de la ventana
- * (estilo Internet Explorer: barra de dirección + iframe).
- *
- * Para agregar otra página, añade un objeto aquí y listo.
- */
+
 export interface SiteAppConfig {
   /** id corto (se usa para el color/gradiente del icono y el id de la ventana) */
   id: string;
@@ -14,7 +8,6 @@ export interface SiteAppConfig {
   url: string;
   /** Icono (clave de iconMap en appIcons.ts) */
   icon: string;
-  /** (opcional) repo de GitHub relacionado: muestra el botón "Código" */
   repoUrl?: string;
 }
 
@@ -48,8 +41,7 @@ export const SITE_APPS: SiteAppConfig[] = [
   {
     id: "vacas-calendar",
     title: "Vacas Calendar",
-    icon: "Calendar", // Usa un icono que ya tengas mapeado (ej. "Calendar", "Globe" o "FolderGit2")
+    icon: "CalendarDays", // Usa un icono que ya tengas mapeado (ej. "Calendar", "Globe" o "FolderGit2")
     url: "https://vacas-calendar.vercel.app",
-    repoUrl: "https://github.com/smatamorosn04/TU-REPO", // opcional: bórralo si es privado
   },
 ];

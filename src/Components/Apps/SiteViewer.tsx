@@ -2,11 +2,8 @@ import { useState } from "react";
 import { ExternalLink, FolderGit2, Globe, Loader2, RotateCw } from "lucide-react";
 
 interface SiteViewerProps {
-  /** URL de la página que se renderiza en la ventana */
   url: string;
-  /** Repo de GitHub relacionado (opcional, botón "Código") */
   repoUrl?: string;
-  /** Título del sitio (para el atributo title del iframe) */
   title: string;
 }
 
@@ -23,7 +20,6 @@ export default function SiteViewer({ url, repoUrl, title }: SiteViewerProps) {
 
   return (
     <div className="w-full h-full flex flex-col gap-1.5 font-sans text-xs text-slate-950 select-text">
-      {/* --- Barra de dirección estilo Internet Explorer --- */}
       <div className="flex items-center gap-1.5 shrink-0">
         <label htmlFor="site-address" className="font-bold text-slate-700 shrink-0">
           Dirección:

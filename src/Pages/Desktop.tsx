@@ -133,7 +133,7 @@ export default function Desktop() {
       {/* Barra flotante superior derecha: Idioma + Modo Ejecutivo */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="absolute top-3 right-4 z-30 flex items-center gap-2 bg-slate-950/70 backdrop-blur-md border border-white/15 px-3 py-1.5 rounded-full shadow-lg"
+        className="absolute bottom-14 right-1 z-30 flex items-center gap-2 bg-slate-950/70 backdrop-blur-md border border-white/15 px-3 py-1.5 rounded-full shadow-lg"
       >
         <span className="hidden sm:inline-flex items-center gap-1.5 text-xs text-emerald-400 font-medium pr-2 border-r border-white/10">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
